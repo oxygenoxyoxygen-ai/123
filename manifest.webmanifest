@@ -1,0 +1,9 @@
+{
+  "name":"Проверка теста ООС 2026",
+  "short_name":"Проверка ООС",
+  "start_url":"./index.html",
+  "display":"standalone",
+  "background_color":"#eef4f8",
+  "theme_color":"#0b5fa5",
+  "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

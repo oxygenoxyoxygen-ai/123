@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b5fa5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Проверка ООС 2026</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#102030;background:#eef4f8}
+body{margin:0;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+header{background:#0b5fa5;color:#fff;padding:18px;border-radius:18px;margin:10px 0 14px;box-shadow:0 8px 24px #0b5fa533}
+h1{font-size:22px;margin:0 0 6px}.muted{opacity:.85;font-size:13px}
+.card{background:#fff;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 4px 16px #17324d16}
+label{font-weight:600;font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+input,button,select{font:inherit}input[type=text]{width:100%;box-sizing:border-box;padding:11px;border:1px solid #ccd7df;border-radius:10px;margin-top:6px}
+button{border:0;border-radius:12px;padding:12px 14px;font-weight:700;background:#0b5fa5;color:#fff}.secondary{background:#e7eef4;color:#17324d}.danger{background:#b42318}
+canvas{width:100%;height:auto;border-radius:12px;background:#dfe8ee;touch-action:none}
+#status{font-weight:700}.good{color:#087443}.warn{color:#b35c00}.bad{color:#b42318}
+.score{font-size:38px;font-weight:800;color:#0b5fa5}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.q{padding:8px 3px;text-align:center;border-radius:8px;background:#edf3f7;font-size:12px}.q.ok{background:#d8f3e5}.q.err{background:#ffe0dc}.q.amb{background:#fff1c7}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:7px;border-bottom:1px solid #e3e9ee;text-align:left}
+small{display:block;color:#5c6c78;line-height:1.4}.hidden{display:none}
+</style>
+</head>
+<body>
+<header><h1>Проверка теста ООС 2026</h1><div class="muted">35 вопросов · офлайн · фото с iPhone</div></header>
+
+<div class="card">
+  <label>Участник<input id="name" type="text" placeholder="Ф.И.О. или номер"></label>
+  <p><label>Фото бланка<input id="file" type="file" accept="image/*" capture="environment"></label></p>
+  <small>Сфотографируйте лист сверху, без сильных теней. Все четыре крестовые метки должны быть видны.</small>
+</div>
+
+<div class="card hidden" id="calCard">
+  <div id="status">Нажмите по четырём меткам: верхняя левая → верхняя правая → нижняя правая → нижняя левая.</div>
+  <canvas id="canvas"></canvas>
+  <div class="row" style="margin-top:10px"><button id="reset" class="secondary">Сбросить метки</button><button id="analyze" disabled>Проверить</button></div>
+</div>
+
+<div class="card hidden" id="resultCard">
+  <div>Результат</div><div class="score"><span id="score">0</span>/35</div>
+  <div id="percent"></div><p id="errors"></p>
+  <div class="grid" id="grid"></div>
+  <div class="row" style="margin-top:12px"><button id="save">Сохранить</button><button id="csv" class="secondary">Экспорт CSV</button></div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">История</h3><div id="history"></div>
+  <button id="clear" class="danger">Очистить историю</button>
+</div>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
+</body></html>
